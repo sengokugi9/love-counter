@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siraphat x Kanyanat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFF5F7;
+    --text: #4A3340;
+    --muted: #75606A;
+    --colon: #E88CA3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Prompt', 'Kanit', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    position: relative;
+  }
+
+  /* drifting pastel orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb1 { width: 46vmax; height: 46vmax; max-width: 420px; max-height: 420px; background: #F7A8B8; opacity: .45; top: -6vmax; left: 8vw;  animation: drift1 14s ease-in-out infinite alternate; }
+  .orb2 { width: 40vmax; height: 40vmax; max-width: 360px; max-height: 360px; background: #FFD1DC; opacity: .7;  bottom: -6vmax; right: 6vw; animation: drift2 17s ease-in-out infinite alternate; }
+  .orb3 { width: 32vmax; height: 32vmax; max-width: 300px; max-height: 300px; background: #FFC9AD; opacity: .5;  top: 42vh; left: -8vw; animation: drift3 20s ease-in-out infinite alternate; }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(60px,40px) scale(1.12); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-50px,-30px) scale(1.1); } }
+  @keyframes drift3 { from { transform: translate(0,0); } to { transform: translate(-40px,50px); } }
+
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .names {
+    font-family: 'Parisienne', cursive;
+    font-size: clamp(2rem, 8.5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: clamp(2px, 1vw, 6px);
+  }
+
+  .label {
+    font-size: clamp(.7rem, 2.3vw, .88rem);
+    font-weight: 500;
+    letter-spacing: .42em;
+    margin-left: .42em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .roll {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .num {
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    display: block;
+  }
+
+  .days .roll { font-size: clamp(6.5rem, 30vw, 13rem); height: 1.12em; }
+  .days .num  { letter-spacing: .04em; }
+
+  .rule {
+    width: min(340px, 70vw);
+    height: 1px;
+    background: rgba(74, 51, 64, .22);
+    margin: clamp(6px, 1.6vw, 12px) 0 clamp(18px, 4vw, 28px);
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 22px);
+  }
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: clamp(64px, 17vw, 104px);
+  }
+  .unit .roll { font-size: clamp(2.2rem, 11vw, 3.9rem); height: 1.2em; }
+  .unit .label { font-size: clamp(.6rem, 2.2vw, .75rem); letter-spacing: .3em; margin-left: .3em; }
+
+  .colon {
+    font-size: clamp(2rem, 9.5vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.2em;
+    height: 1.2em;
+    padding-top: 0;
+    color: var(--colon);
+    animation: colon 2s ease-in-out infinite;
+  }
+  @keyframes colon { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+  /* number roll-up (two names so the animation restarts on each change) */
+  @keyframes rollA { from { opacity: 0; transform: translateY(62%); } to { opacity: 1; transform: none; } }
+  @keyframes rollB { from { opacity: 0; transform: translateY(62%); } to { opacity: 1; transform: none; } }
+  .ro0 { animation: rollA .6s cubic-bezier(.2,.8,.2,1) both; }
+  .ro1 { animation: rollB .6s cubic-bezier(.2,.8,.2,1) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .colon, .ro0, .ro1 { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <main>
+    <h1 class="names">Siraphat x Kanyanat</h1>
+
+    <section class="days" aria-label="Days" style="display:flex;flex-direction:column;align-items:center">
+      <div class="label">Days</div>
+      <div class="roll"><span class="num ro0" id="days">000</span></div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="row" aria-label="Time">
+      <div class="unit">
+        <div class="roll"><span class="num ro0" id="hours">00</span></div>
+        <div class="label">Hours</div>
+      </div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit">
+        <div class="roll"><span class="num ro0" id="minutes">00</span></div>
+        <div class="label">Minutes</div>
+      </div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit">
+        <div class="roll"><span class="num ro0" id="seconds">00</span></div>
+        <div class="label">Seconds</div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  // ====== แก้วันที่/เวลาเริ่มต้นตรงนี้ ======
+  // รูปแบบ: YYYY-MM-DDTHH:mm:ss+07:00  (Asia/Bangkok)
+  const START_DATE = "2026-11-29T00:00:00+07:00";
+  // =========================================
+
+  const start = new Date(START_DATE).getTime();
+  const els = {
+    days: document.getElementById("days"),
+    hours: document.getElementById("hours"),
+    minutes: document.getElementById("minutes"),
+    seconds: document.getElementById("seconds")
+  };
+  const pad = (n, len) => String(n).padStart(len, "0");
+
+  function setValue(el, n, len) {
+    const text = pad(n, len);
+    if (el.textContent !== text) {
+      el.textContent = text;
+      el.className = "num ro" + (n % 2); // สลับชื่อ class เพื่อให้ animation เล่นใหม่
+    }
+  }
+
+  function update() {
+    // คำนวณจากเวลาปัจจุบัน - เวลาเริ่มต้น ทุกครั้ง
+    const total = Math.floor(Math.max(0, Date.now() - start) / 1000);
+    setValue(els.days,    Math.floor(total / 86400), 3);
+    setValue(els.hours,   Math.floor((total % 86400) / 3600), 2);
+    setValue(els.minutes, Math.floor((total % 3600) / 60), 2);
+    setValue(els.seconds, total % 60, 2);
+  }
+
+  // อัปเดตให้ตรงขอบวินาทีจริง
+  function loop() {
+    update();
+    setTimeout(loop, 1000 - (Date.now() % 1000) + 5);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+  loop();
+</script>
+</body>
+</html>
